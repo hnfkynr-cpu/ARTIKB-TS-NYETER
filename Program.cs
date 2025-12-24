@@ -1,7 +1,7 @@
 
-using Microsoft.EntityFrameworkCore;
 using İÇERİK_YÖNETİMİ_VE_BLOG_1.Models.Scaffold;
-
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.EntityFrameworkCore;
 
 
 namespace İÇERİK_YÖNETİMİ_VE_BLOG_1
@@ -12,13 +12,15 @@ namespace İÇERİK_YÖNETİMİ_VE_BLOG_1
         {
             var builder = WebApplication.CreateBuilder(args);
 
+            
             // Add services to the container.
             builder.Services.AddControllersWithViews();
             builder.Services.AddDistributedMemoryCache();
             builder.Services.AddSession();
             builder.Services.AddDbContext<BlogPlatformDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
-
+            
+            
 
             var app = builder.Build();
 

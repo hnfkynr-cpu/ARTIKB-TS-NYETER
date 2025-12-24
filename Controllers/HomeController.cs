@@ -9,6 +9,7 @@ namespace İÇERİK_YÖNETİMİ_VE_BLOG_1.Controllers
 {
     public class HomeController : Controller
     {
+         
         private readonly ILogger<HomeController> _logger;
         private readonly BlogPlatformDbContext _db;
 
@@ -121,7 +122,7 @@ namespace İÇERİK_YÖNETİMİ_VE_BLOG_1.Controllers
         {
             // Sen login yapana kadar geçici çözüm:
             // Session’a user_id koymuyorsan default 1 kullanır.
-            var userId = HttpContext.Session.GetInt32("UserId") ?? 1;
+            var userId = HttpContext.Session.GetInt32("UserId") ?? 6;
 
             _db.Database.ExecuteSqlInterpolated(
                 $"EXEC BlogApp.sp_ToggleLike @user_id={userId}, @blog_id={blogId}"
@@ -135,7 +136,7 @@ namespace İÇERİK_YÖNETİMİ_VE_BLOG_1.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult ToggleSave(int blogId, string returnUrl)
         {
-            var userId = HttpContext.Session.GetInt32("UserId") ?? 1;
+            var userId = HttpContext.Session.GetInt32("UserId") ?? 6;
 
             _db.Database.ExecuteSqlInterpolated(
                 $"EXEC BlogApp.sp_ToggleSave @user_id={userId}, @blog_id={blogId}"
@@ -154,7 +155,7 @@ namespace İÇERİK_YÖNETİMİ_VE_BLOG_1.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult AddComment(int blogId, string commentText)
         {
-            var userId = HttpContext.Session.GetInt32("UserId") ?? 1;
+            var userId = HttpContext.Session.GetInt32("UserId") ?? 6;
 
             commentText = (commentText ?? "").Trim();
             if (commentText.Length == 0) return RedirectToAction("Detay", new { id = blogId });
@@ -169,7 +170,7 @@ namespace İÇERİK_YÖNETİMİ_VE_BLOG_1.Controllers
         // --- Sende var olan diğer action’lar (bozmuyoruz) ---
         public IActionResult Library(string tab = "your")
         {
-            var userId = HttpContext.Session.GetInt32("UserId") ?? 1;
+            var userId = HttpContext.Session.GetInt32("UserId") ?? 6;
 
             ViewBag.ActiveTab = tab;
 

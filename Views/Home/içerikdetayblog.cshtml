@@ -323,13 +323,13 @@
 
         <div class="actions">
             <!-- ✅ Like -->
-            <form asp-action="ToggleLike" method="post">
+            <form asp-controller="Home" asp-action="ToggleLike" method="post">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="blogId" value="@Model.Id" />
                 <button type="submit" class="btn">❤️ Beğen (@Model.BegeniSayisi)</button>
             </form>
             <!-- ✅ Save -->
-            <form asp-action="ToggleSave" method="post">
+            <form asp-controller="Home" asp-action="ToggleSave" method="post">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="blogId" value="@Model.Id" />
                 <input type="hidden" name="returnUrl" value="@Context.Request.Path@Context.Request.QueryString" />
@@ -348,7 +348,7 @@
         <div class="comment-box">
             <h3 style="margin:0 0 10px;">Yorum yaz</h3>
 
-            <form asp-action="AddComment" method="post">
+            <form asp-controller="Home" asp-action="AddComment" method="post">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="blogId" value="@Model.Id" />
                 <textarea name="commentText" rows="4" placeholder="Yorum yaz..."></textarea>
